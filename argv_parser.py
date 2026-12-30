@@ -97,7 +97,16 @@ def parse(argv):
         if option in ('-t', '--target'):
             parsed["target"] = value
         elif option in ('-l', '--level'):
-            parsed["scan_level"] = int(value)
+            try:
+                parsed["scan_level"] = int(value)
+            except ValueError:
+                print("Level must be a positive number")
+                print_usage()
+                return None
+            if parsed["scan_level"] < 1:
+                print("Level must be a positive number")
+                print_usage()
+                return None
         elif option in ('-O', '--osscan'):
             parsed["scan_os"] = True
         elif option in ('-p', '--ports'):
