@@ -83,7 +83,7 @@ def parse(argv):
     }
 
     short_options = 't:l:Op:fbs:'
-    long_options = ['target=', 'level=', 'os-scan', 'ports', 'fast', 'brief', 'show=']
+    long_options = ['target=', 'level=', 'os-scan', 'ports=', 'fast', 'brief', 'show=']
 
     try:
         options, values = getopt.getopt(argv[1:], short_options, long_options)
@@ -98,7 +98,7 @@ def parse(argv):
             parsed["target"] = value
         elif option in ('-l', '--level'):
             parsed["scan_level"] = int(value)
-        elif option in ('-O', '--osscan'):
+        elif option in ('-O', '--os-scan'):
             parsed["scan_os"] = True
         elif option in ('-p', '--ports'):
             parsed["port_range"] = value
